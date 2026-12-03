@@ -26,14 +26,14 @@ function draw(){const q=QUOTES[idx],im=bg(q.img);
 draw();document.fonts&&document.fonts.ready.then(draw);
 const $=id=>document.getElementById(id);
 $('next').onclick=()=>{idx=(idx+1)%N;draw()};
-$('save').onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='tanya-daily.png';a.click()};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='jewish-empowerment.png';a.click()};
 $('share').onclick=()=>cv.toBlob(async b=>{const f=new File([b],'tanya.png',{type:'image/png'});try{await navigator.share({files:[f]})}catch(e){}});
 $('cr').onclick=e=>{e.preventDefault();const d=$('crl');d.hidden=!d.hidden;d.innerHTML=CREDITS.map(c=>`<div dir="ltr"><a href="${c.page}" target="_blank" rel="noopener">${c.title}</a> — ${c.artist}, ${c.lic} (cropped)</div>`).join('')};
 const st=$('status'),tm=$('time');tm.value=localStorage.tanya_t||"08:00";
 async function notify(){const k=((dayIndex()%N)+N)%N,q=QUOTES[k];idx=k;draw();
  const o={body:q.en+(q.he?"\n"+q.he:""),tag:'tanya-daily'};
  const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
- if(reg)reg.showNotification("המסר היומי מהתניא ✨",o);else new Notification("המסר היומי מהתניא ✨",o)}
+ if(reg)reg.showNotification("משפטי העצמה מהיהדות ✨",o);else new Notification("משפטי העצמה מהיהדות ✨",o)}
 function schedule(){clearTimeout(window._t);if(!localStorage.tanya_on)return;const[h,m]=tm.value.split(':');let n=new Date();n.setHours(h,m,0,0);if(n<=new Date())n.setDate(n.getDate()+1);
  window._t=setTimeout(()=>{notify();schedule()},n-new Date());st.textContent="התראה מהאפליקציה פעילה: כל יום ב-"+tm.value}
 $('on').onclick=async()=>{localStorage.tanya_t=tm.value;if(!('Notification'in window)){st.textContent="הדפדפן לא תומך בהתראות. השתמשי בתזכורת היומן.";return}
@@ -43,5 +43,5 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 if(localStorage.tanya_on)schedule();
 $('ics').onclick=()=>{const[h,m]=tm.value.split(':');const d=new Date(),p=n=>String(n).padStart(2,'0');
  const ds=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${h}${m}00`,url=location.href.split('#')[0];
- const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tanya-daily//HE','BEGIN:VEVENT','UID:tanya-daily-'+Date.now()+'@tanya','DTSTAMP:'+ds,'DTSTART:'+ds,'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:המסר היומי מהתניא ✨','DESCRIPTION:לפתיחת המסר של היום: '+url,'URL:'+url,'LOCATION:'+url,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:המסר היומי מהתניא','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tanya-daily//HE','BEGIN:VEVENT','UID:tanya-daily-'+Date.now()+'@tanya','DTSTAMP:'+ds,'DTSTART:'+ds,'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:משפטי העצמה מהיהדות ✨','DESCRIPTION:לפתיחת המסר של היום: '+url,'URL:'+url,'LOCATION:'+url,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:משפטי העצמה מהיהדות','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='tanya-daily.ics';a.click()};
