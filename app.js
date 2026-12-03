@@ -22,7 +22,7 @@ function draw(){const q=QUOTES[idx],im=bg(q.img);
  x.shadowBlur=0;
  if(logoOk){const lw=300,lh=lw*logo.height/logo.width;x.drawImage(logo,36,H-lh-34,lw,lh)}
  const c=CREDITS.find(c=>c.i===q.img);if(c){x.font=`400 20px ${FONT}`;x.fillStyle="rgba(255,255,255,.75)";x.textAlign="right";x.direction='ltr';x.fillText("Photo: "+c.artist+" · "+c.lic+" · Wikimedia Commons",W-30,H-24);x.textAlign="center"}
- document.getElementById('src').innerHTML='מקור: <a href="'+q.u+'" target="_blank" rel="noopener">'+q.b+'</a>'}
+ document.getElementById('src').innerHTML=q.u?'מקור: <a href="'+q.u+'" target="_blank" rel="noopener">'+q.b+'</a>':'מקור: '+q.b}
 draw();document.fonts&&document.fonts.ready.then(draw);
 const $=id=>document.getElementById(id);
 $('next').onclick=()=>{idx=(idx+1)%N;draw()};
